@@ -10,4 +10,12 @@ void main() {
   test('recusa livro sem titulo', () {
     expect(() => Livro(titulo: ''), throwsArgumentError);
   });
+
+  test('recusa livro com paginas negativas', () {
+    expect(() => Livro(titulo: 'X', paginas: -5), throwsArgumentError);
+  });
+
+  test('recusa livro com zero paginas', () {
+    expect(() => Livro(titulo: 'X', paginas: 0), throwsArgumentError);
+  });
 }
