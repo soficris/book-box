@@ -7,5 +7,8 @@ class Livro {
     if (titulo.trim().isEmpty) {
       throw ArgumentError('Titulo obrigatorio');
     }
+    //if (paginas != null && paginas! <= 0) {
+      //throw ArgumentError('Numero de paginas deve ser positivo');
+    //}
   }
 }
