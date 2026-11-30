@@ -1,0 +1,26 @@
+name: Rollback
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag da Release (ex.: v0.1.0)'
+        required: true
+permissions:
+  contents: write
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+      - run: echo "Deploy simulado da versao $TAG"
+        env:
+          TAG: ${{ inputs.tag }}
+      - name: Marcar Release como Latest
+        run: gh release edit "$TAG" --latest --repo "$REPO"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+          REPO: ${{ github.repository }}
